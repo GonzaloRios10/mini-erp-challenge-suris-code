@@ -54,7 +54,9 @@ export default function AltaPresupuesto({ onCreado }: Props) {
     );
   }
 
-  function handleCambiarDescuento(articuloId: number, descuentoPct: number) {
+  function handleCambiarDescuento(articuloId: number, valorCrudo: string) {
+    const numero = parseInt(valorCrudo, 10);
+    const descuentoPct = Math.min(100, Math.max(0, Number.isNaN(numero) ? 0 : numero));
     setLineas((prev) =>
       prev.map((l) => (l.articulo.id === articuloId ? { ...l, descuentoPct } : l))
     );
@@ -105,9 +107,9 @@ export default function AltaPresupuesto({ onCreado }: Props) {
     };
 
     try {
-        await crearPresupuesto(request);
-        toast.success("Presupuesto creado correctamente.");
-        onCreado();
+      await crearPresupuesto(request);
+      toast.success("Presupuesto creado correctamente.");
+      onCreado();
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
@@ -199,7 +201,7 @@ export default function AltaPresupuesto({ onCreado }: Props) {
                         max={100}
                         value={l.descuentoPct}
                         onChange={(e) =>
-                          handleCambiarDescuento(l.articulo.id, Number(e.target.value))
+                          handleCambiarDescuento(l.articulo.id, e.target.value)
                         }
                         className="w-full px-2 py-1 border border-gray-300 rounded-md text-sm text-center"
                       />
