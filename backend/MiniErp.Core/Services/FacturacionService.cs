@@ -31,6 +31,26 @@ public class FacturacionService
         if (presupuesto.Estado == EstadoPresupuesto.Facturado)
             throw new InvalidOperationException("El presupuesto ya fue facturado.");
 
+        // Obtener los artículos involucrados en el presupuesto
+        var articuloIds = presupuesto.Items.Select(i => i.ArticuloId).ToList();
+        var articulos = await _db.Articulos
+            .Where(a => articuloIds.Contains(a.Id))
+            .ToDictionaryAsync(a => a.Id);
+
+        // Validar que todos los artículos tengan stock suficiente
+        foreach (var item in presupuesto.Items)
+        {
+            var articulo = articulos[item.ArticuloId];
+            if (articulo.StockActual < item.Cantidad)
+                throw new InvalidOperationException($"Stock insuficiente para '{articulo.Descripcion}'.");
+        }
+
+        // Descontar el stock una vez que todas las validaciones pasaron
+        foreach (var item in presupuesto.Items)
+        {
+            articulos[item.ArticuloId].StockActual -= item.Cantidad;
+        }
+
         var totales = _presupuestos.CalcularTotales(presupuesto);
 
         var factura = new Factura
