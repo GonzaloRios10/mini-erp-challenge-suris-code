@@ -1,9 +1,22 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+import ListaPresupuestosPage from "./pages/ListaPresupuestosPage";
+import AltaPresupuestoPage from "./pages/AltaPresupuestoPage";
+import Header from "./components/Header";
+
 function App() {
   return (
-    <h1 className="text-3xl font-bold text-blue-600 p-8">
-      Tailwind funcionando
-    </h1>
-  )
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+
+      <main className="max-w-6xl mx-auto px-6 py-8">
+        <Routes>
+          <Route path="/" element={<Navigate to="/presupuestos" replace />} />
+          <Route path="/presupuestos" element={<ListaPresupuestosPage />} />
+          <Route path="/presupuestos/nuevo" element={<AltaPresupuestoPage />} />
+        </Routes>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
