@@ -41,6 +41,18 @@ dotnet run
 La API ya tiene **CORS habilitado para `http://localhost:5173`** (el puerto por defecto de
 Vite), así que un cliente Vite pega contra ella sin configurar nada extra.
 
+## Cómo levantar el frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+- Frontend: `http://localhost:5173`
+
+> Para utilizar el cliente, el backend debe estar previamente ejecutándose.
+
 ## Cómo correr los tests (backend)
 
 ```bash
